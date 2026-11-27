@@ -12,7 +12,10 @@ so we use return primarily to end infinite loops
 
 what the fuck I didnt know you cna print things directly. You can put ur functions inside the cout bruh
 
+I think it shows even lecturers are human, the static_cast<double> on the first digit, it 
+But what she just tried what was that.
 
+she put double div = (double)(a/b) instead of double div = static_cast<double
 */
 
 /*
@@ -30,19 +33,22 @@ Let main() print the result your function returns.
 #include <iostream>
 using namespace std;
 
-int countEvenDigits(int);
+int countEvenDigits(int, int);
 int main(){
-    int n;
+    int n, target;
     cout << "Gimme thy n: ";
     cin >> n;
-    cout << "Sooo the amount of even numbers in ur n digits is... " << countEvenDigits(n) << endl;
+    cout << "Now the target numbah: ";
+    cin >> target;
+
+    cout << "Sooo the amount of number " << target << " in ur n digits is... " << countEvenDigits(n, target) << endl;
     return 0;
 }
 //now make it count the target value instead
-int countEvenDigits(int n) {
+int countEvenDigits(int n, int target) {
     int count = 0;
     while (n>0) {
-            if(n%2==0) {
+            if(n%target==0) {
             count++;    
         }
         n/=10;

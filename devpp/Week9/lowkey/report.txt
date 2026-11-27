@@ -1,0 +1,4 @@
+Notebook: RM5.5
+Pen: RM2.5
+Calculator: RM20.25
+Folder: RM0
