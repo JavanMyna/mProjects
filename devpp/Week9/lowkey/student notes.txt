@@ -1,0 +1,5 @@
+Hello World.
+C++ is fun.
+I love programming.
+
+Practice makes progress.
