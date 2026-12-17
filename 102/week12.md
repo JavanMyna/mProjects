@@ -36,3 +36,18 @@ Moving down the hierarchy generally increases capacity and access time, while re
 Cache keeps copies of useful instructions and data nearby so the CPU can avoid slower accesses to main memory whenever possible.
 
 **Lecture reference:** Topic 10 — Memory, slides 20–22 and 28–39. The typical CPU cache layout and library analogy are supplementary explanations.
+
+## 2. Does smartphone RAM use SRAM or DRAM?
+
+Smartphones generally use LPDDR (Low-Power Double Data Rate) DRAM for main memory. It provides high capacity with relatively low power consumption, making it suitable for battery-powered devices.
+
+| Component | Memory technology |
+|---|---|
+| CPU registers | Register circuits |
+| CPU cache | SRAM |
+| Main RAM (e.g. 8 GB) | LPDDR DRAM |
+| Internal storage (e.g. 256 GB) | NAND flash |
+
+Using SRAM for all main memory would require substantially more chip area and cost more. Smartphones follow the same general memory hierarchy as computers.
+
+**Lecture reference:** Slide 39 (SRAM vs DRAM) and slide 71 (DDR-SDRAM). LPDDR and smartphone examples are supplementary context.
