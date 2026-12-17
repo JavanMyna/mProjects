@@ -115,3 +115,22 @@ For a chip organised as N × M, where N is a power of two and M is bits per word
 A memory designer can choose different arrangements of the same total capacity. Row/column addressing and multiplexing can reduce physical address pin requirements further; actual chips can have additional control connections.
 
 **Lecture reference:** Slides 46–50 (cells, word lines, decoder, chip connections and organisation), 51–54 (larger arrangements and multiplexed row/column addressing). The C++ analogy is supplementary.
+
+## 6. Why do memory chips need pins and ground?
+
+A pin is a physical electrical connection between the internal circuitry of a chip and external components. Pins carry power, data, address and control signals.
+
+- **VCC:** Supplies electrical power.
+- **GND:** Provides a reference voltage (nominally 0 V) and a current return path. It does not necessarily connect to the Earth. Digital signals are interpreted relative to this reference.
+- **A0–A3:** Four address lines select one of 16 words.
+- **D0–D7:** Eight data lines transfer an 8-bit word.
+- **R/W:** Specifies whether to read or write.
+- **CS:** Enables the selected chip.
+
+### C++ analogy
+
+For a conceptual 16-word array with 8-bit words, `memory[5] = 42;` corresponds to selecting address `0101`, presenting data `00101010`, selecting write mode and enabling the chip. Actual hardware also requires appropriate timing and electrical signaling.
+
+Pins are analogous to physical function parameters: electrical signals communicate values and operations to hardware.
+
+**Lecture reference:** Slides 46–49 (chip connections and pin counts). The circuit explanation and C++ analogy are supplementary.
