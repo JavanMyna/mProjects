@@ -249,3 +249,25 @@ Electronic components age at different rates. A failed battery, SSD, display or 
 Factorio analogy: a broken conveyor does not require demolishing the entire factory. Replace the faulty component if possible and retain the working system.
 
 **Lecture reference:** Slides 58–68 (hard failure, soft error and Hamming code). Device reuse and recycling are supplementary examples.
+
+## 13. Hamming Error Correcting Code — Venn diagram
+
+Slide 62 uses three overlapping circles (A, B, C) to illustrate Hamming (7,4) single-bit correction. Four data bits occupy the pairwise-only and triple overlap regions; three parity bits occupy the single-circle regions. Even parity means each circle must contain an even number of 1s, counting its parity bit.
+
+| Region | Original bit | After example error |
+|---|---:|---:|
+| A only (parity) | 1 | 1 |
+| B only (parity) | 0 | 0 |
+| C only (parity) | 0 | 0 |
+| A and B only | 1 | 1 |
+| A and C only | 1 | 0 |
+| B and C only | 0 | 0 |
+| A, B and C | 1 | 1 |
+
+Initially circles A, B, C contain 4, 2, 2 ones respectively, so all pass even parity. After the illustrated bit flip, they contain 3, 2, 1 ones respectively. A and C fail, B passes. Assuming at most one bit error, the faulty region is A and C but not B. Flip the bit back to 1 to restore all checks.
+
+The circles represent overlapping parity checks; real hardware uses XOR logic. Three check results yield 2^3 = 8 combinations: seven single-bit positions and one no-error result (assuming at most one error). A conventional Hamming (7,4) ordering is P1 P2 D1 P4 D2 D3 D4, with parity bits at power-of-two positions. The Venn picture is a conceptual representation, not the literal physical layout. Standard Hamming code alone cannot reliably distinguish all double-bit errors from single-bit errors.
+
+Factorio analogy: three inspectors check overlapping groups of chests; the combination of failing checks identifies the incorrect chest if only one bit changed.
+
+**Lecture reference:** Slide 62 (Venn diagram, even parity), slides 63–65 (syndrome and check bits).
