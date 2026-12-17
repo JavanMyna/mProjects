@@ -239,3 +239,13 @@ Slide 58 distinguishes **hard failure** (permanent physical defect) from **soft 
 **Lecture references:** Slides 51–52 and 58–68. Hardware aging mechanisms and Factorio comparisons are supplementary context.
 
 **Supplementary sources:** [IEEE Circuit Reliability](https://technav.ieee.org/topic/circuit-reliability/), [EEE Component Wear-out Failures](https://handbook.reliability.space/en/stable/eee/handbook/reliability_prediction/wear_out_failures.html), [Kingston SSD Endurance](https://www.kingston.com/en/blog/servers-and-data-centers/understanding-ssd-endurance-tbw-dwpd).
+
+## 12. Error correction vs physical repair and electronic reuse
+
+Memory errors concern corruption of stored bits; error correction concerns detecting and correcting those errors. In slides 66–68, the original data `00111001` becomes `00111101`. Hamming check bits identify the erroneous bit so it can be inverted. This is a single-bit correction example, not a physical repair of the underlying hardware.
+
+Electronic components age at different rates. A failed battery, SSD, display or charging port does not imply that every other component has failed. Repair, component reuse and repurposing can extend device life. An old working laptop may serve as a Linux development machine, personal server or programming practice machine, subject to security and hardware condition. Beyond repair, appropriate e-waste recycling can recover useful materials. Damaged or swollen batteries require professional handling, not reuse.
+
+Factorio analogy: a broken conveyor does not require demolishing the entire factory. Replace the faulty component if possible and retain the working system.
+
+**Lecture reference:** Slides 58–68 (hard failure, soft error and Hamming code). Device reuse and recycling are supplementary examples.
