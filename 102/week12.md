@@ -134,3 +134,11 @@ For a conceptual 16-word array with 8-bit words, `memory[5] = 42;` corresponds t
 Pins are analogous to physical function parameters: electrical signals communicate values and operations to hardware.
 
 **Lecture reference:** Slides 46–49 (chip connections and pin counts). The circuit explanation and C++ analogy are supplementary.
+
+## 7. Relating chip pins to ESP32
+
+ESP32 development board header pins illustrate the same general principle of physical electrical connections to hardware. Common labels include GND (ground), 3V3 (3.3 V power), GPIO (general-purpose input/output), EN (enable/reset), TX (transmit) and RX (receive). Exact pinouts vary by board.
+
+A memory chip is dedicated to storing and retrieving data, whereas an ESP32 is a microcontroller with a processor, internal SRAM and peripheral interfaces. Typical ESP32 development boards include non-volatile flash for program storage. GPIO functions are configurable; conventional memory chip address and data lines have dedicated purposes. Board header pins are not the same as the chip package pins, but both provide electrical interfaces.
+
+**Lecture reference:** Slides 46–49 and 56 (memory chip connections and packaging). ESP32 is a supplementary practical analogy.
