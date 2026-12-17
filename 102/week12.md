@@ -142,3 +142,29 @@ ESP32 development board header pins illustrate the same general principle of phy
 A memory chip is dedicated to storing and retrieving data, whereas an ESP32 is a microcontroller with a processor, internal SRAM and peripheral interfaces. Typical ESP32 development boards include non-volatile flash for program storage. GPIO functions are configurable; conventional memory chip address and data lines have dedicated purposes. Board header pins are not the same as the chip package pins, but both provide electrical interfaces.
 
 **Lecture reference:** Slides 46–49 and 56 (memory chip connections and packaging). ESP32 is a supplementary practical analogy.
+
+## 8. Organisation of a 1K × 1 memory chip — Factorio analogy
+
+Slide 50 shows a 1024-bit memory chip logically organised as 1024 one-bit words, physically arranged in a 32 × 32 memory cell array.
+
+Imagine a Factorio warehouse containing 1024 chests. Each chest is either empty (0) or contains one iron plate (1). A row-selecting circuit and column-selecting circuit identify one chest.
+
+| Factorio analogy | Memory chip component |
+|---|---|
+| Chest | Memory cell |
+| Iron plate / empty chest | Binary 1 / 0 |
+| Row-selecting circuit | 5-bit row decoder |
+| Column-selecting circuit | Column selection circuitry |
+| Inserter | Sense/write circuitry (conceptual analogy) |
+| Shared conveyor belt | Data input/output line |
+
+- Capacity = 32 × 32 = 1024 bits.
+- 5 row-address bits select one of 32 rows; 5 column-address bits select one of 32 columns.
+- Total address length = 10 bits. This example has a 10-bit address; row/column multiplexing of physical address pins is a separate concept introduced later.
+- The 32-to-1 output multiplexer selects the column for reading, and the input demultiplexer directs write data to the selected column.
+- R/W determines the operation; CS enables the chip.
+- Example: row 4 (`00100`), column 7 (`00111`) corresponds to address `0010000111` (135 decimal), assuming row-major ordering.
+
+Conceptual C++ analogy: `bool memory[1024]` logically versus `bool memory[32][32]` physically. C++ bool arrays are not necessarily bit-packed. The Factorio model is a teaching analogy, not an actual circuit implementation.
+
+**Lecture reference:** Slide 50, Organisation of a 1K × 1 memory chip.
