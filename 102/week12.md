@@ -217,3 +217,25 @@ The access transistor controls whether the cell capacitor is connected to the bi
 Assuming decimal GB and one transistor plus one capacitor per DRAM storage cell, 4/8/12/16 GB corresponds to approximately 32/64/96/128 billion cells respectively. These estimates exclude supporting circuitry and spare cells. If capacity is measured in GiB instead, the counts are slightly higher.
 
 DRAM refresh circuitry periodically restores stored charge while memory is powered and retaining data. See slides 34–36 and 55. Smartphone cell-count estimates are supplementary examples.
+
+## 10. Expanding memory chips — scaling the Factorio factory
+
+### Slide 51: Increasing word width
+
+Each chip contains 512 × 512 = 262,144 bits (256K × 1). Eight chips receive the same 18-bit address and each contributes one bit to the MBR. The resulting organisation is 256K × 8, with total capacity 2,097,152 bits (2 Mibit or 256 KiB). Nine address bits select a row and nine select a column. This is analogous to tiling a factory blueprint and running eight parallel conveyor lanes.
+
+### Slide 52: Increasing addressable capacity
+
+Four groups (A–D), each containing eight chips, provide 1M × 8 memory (1 MiB total). The 20-bit address consists of 9 row bits, 9 column bits and 2 group-selection bits. The chip group enable circuit selects one group; only that group contributes the eight data bits for the access. There are 32 chips in total. This is analogous to duplicating the entire factory block and selecting which block to access.
+
+## 11. Why do old electronic devices fail?
+
+Hardware can deteriorate even without moving parts. Electromigration gradually moves metal atoms within microscopic interconnects, potentially creating open or short circuits. Transistor characteristics and insulating materials can also degrade over time. Thermal cycling can fatigue solder joints. NAND flash has finite program/erase endurance; storage controllers use wear leveling and error correction to mitigate degradation. Other possible failures include fan bearings, charging port contacts, display degradation and battery aging. A slow old phone does not necessarily have damaged silicon; software requirements and thermal or power management also matter.
+
+### Connection to error correction
+
+Slide 58 distinguishes **hard failure** (permanent physical defect) from **soft error** (non-destructive data error). Error-correcting codes can detect and correct some bit errors, but do not physically repair damaged hardware. Hamming code introduces single-bit correction in the following slides. Factorio analogy: detect and correct a wrong bit in one chest.
+
+**Lecture references:** Slides 51–52 and 58–68. Hardware aging mechanisms and Factorio comparisons are supplementary context.
+
+**Supplementary sources:** [IEEE Circuit Reliability](https://technav.ieee.org/topic/circuit-reliability/), [EEE Component Wear-out Failures](https://handbook.reliability.space/en/stable/eee/handbook/reliability_prediction/wear_out_failures.html), [Kingston SSD Endurance](https://www.kingston.com/en/blog/servers-and-data-centers/understanding-ssd-endurance-tbw-dwpd).
