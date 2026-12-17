@@ -59,3 +59,18 @@ BIOS stands for **Basic Input/Output System**. It is firmware that runs before t
 Modern BIOS/UEFI firmware is typically stored in non-volatile flash memory on the motherboard, retaining its contents without power. UEFI is the successor to traditional BIOS.
 
 **Lecture reference:** Slide 40 lists BIOS as an application of ROM; modern flash storage and UEFI are supplementary context.
+
+## 4. How does a device get bricked?
+
+A bricked device cannot function normally and may be practically unusable. A simplified laptop boot sequence is:
+
+Power on → BIOS/UEFI → Bootloader → Operating system
+
+Corrupted firmware can prevent hardware initialization or booting. Other possible causes include software corruption and hardware failure.
+
+- **Soft brick:** Normal startup fails, but software recovery may still be possible.
+- **Hard brick:** Basic startup or ordinary recovery fails; specialist repair may be required.
+
+Modern firmware is stored in rewritable non-volatile flash memory. This permits firmware updates, but firmware corruption can interfere with startup. An ordinary operating-system crash is not necessarily a brick because the firmware and recovery tools may remain functional.
+
+**Lecture reference:** Slides 40 and 43–45 (ROM, EEPROM and flash memory). Bricking and the boot sequence are supplementary practical examples.
