@@ -180,3 +180,32 @@ The entire circuit selects one bit out of 1024 locations and reads or writes it.
 5. R/W specifies the operation and CS enables the chip.
 
 For example, `00100 00111` selects row 4, column 7, conceptually `memory[4][7]`. Think of circuit-controlled Factorio inserters and a shared conveyor junction rather than memorizing individual wires. The analogy is conceptual, not a literal Factorio implementation.
+
+## 9. How does memory physically store and retrieve data?
+
+### What is the decoder for?
+
+A decoder converts an encoded binary address into a selection signal. A 2-to-4 decoder activates one of four word lines for addresses 00, 01, 10 and 11. The 5-bit row decoder on slide 50 activates one of 32 word lines. It does not search through the contents or interpret the meaning of stored data.
+
+### What is stored in the memory array?
+
+Memory stores bits representing program instructions and data, such as numbers, text and pixels. For example, the 32-bit binary representation of 42 is `00000000 00000000 00000000 00101010`. A C++ variable may be stored in memory, kept in a register or optimized away. The memory chip itself does not interpret the meaning of the bits.
+
+### Physical memory cells
+
+- A transistor acts as an electronically controlled switch.
+- A capacitor stores electrical charge.
+- A typical DRAM cell uses one transistor and one capacitor. The word line controls the transistor; the bit line transfers data.
+- Writing establishes the desired charge state. Reading uses a sense amplifier to distinguish the stored state, and the charge must be restored after reading.
+- Capacitors leak charge, so periodic refresh is required.
+- SRAM instead uses transistor-based bistable circuits and does not need periodic refresh while powered. Both SRAM and DRAM are volatile.
+
+A capacitor is analogous to a small water tank and a transistor to its controlled valve. This is a conceptual analogy, not a literal circuit model. Components fabricated inside memory chips are microscopic.
+
+A 32 × 32 cell array stores 1024 bits (128 bytes of total capacity). An 8 GiB DRAM system stores 68,719,476,736 bits. Large memory systems combine billions of cells with addressing, sensing and control circuits.
+
+### Connection to earlier topics
+
+MAR holds the memory address; the decoder selects a word line; memory cells retain bits; sense/write circuits detect or change bits; a multiplexer selects the output; MBR holds data being transferred. This is a simplified architectural model, not a claim that every modern CPU exposes these specific registers.
+
+**Lecture references:** Slide 26 (memory cells), 28–39 (SRAM and DRAM), 46–50 (chip organisation), 55 (refresh). Programming examples and physical analogies are supplementary.
