@@ -168,3 +168,15 @@ Imagine a Factorio warehouse containing 1024 chests. Each chest is either empty 
 Conceptual C++ analogy: `bool memory[1024]` logically versus `bool memory[32][32]` physically. C++ bool arrays are not necessarily bit-packed. The Factorio model is a teaching analogy, not an actual circuit implementation.
 
 **Lecture reference:** Slide 50, Organisation of a 1K × 1 memory chip.
+
+### Reading the slide 50 diagram step by step
+
+The entire circuit selects one bit out of 1024 locations and reads or writes it.
+
+1. The upper five address bits enter the row decoder, which activates one word line (W0–W31).
+2. The 32 × 32 array holds the actual bits; the activated row makes its cells accessible to the column circuitry.
+3. Sense/write circuitry senses or changes stored bit values.
+4. The lower five address bits control the output multiplexer/input demultiplexer, selecting one of the 32 columns for the single-bit data connection.
+5. R/W specifies the operation and CS enables the chip.
+
+For example, `00100 00111` selects row 4, column 7, conceptually `memory[4][7]`. Think of circuit-controlled Factorio inserters and a shared conveyor junction rather than memorizing individual wires. The analogy is conceptual, not a literal Factorio implementation.
