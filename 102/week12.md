@@ -51,3 +51,11 @@ Smartphones generally use LPDDR (Low-Power Double Data Rate) DRAM for main memor
 Using SRAM for all main memory would require substantially more chip area and cost more. Smartphones follow the same general memory hierarchy as computers.
 
 **Lecture reference:** Slide 39 (SRAM vs DRAM) and slide 71 (DDR-SDRAM). LPDDR and smartphone examples are supplementary context.
+
+## 3. What is BIOS?
+
+BIOS stands for **Basic Input/Output System**. It is firmware that runs before the operating system starts. It initializes and checks hardware, locates a bootable device, and starts the operating system boot process.
+
+Modern BIOS/UEFI firmware is typically stored in non-volatile flash memory on the motherboard, retaining its contents without power. UEFI is the successor to traditional BIOS.
+
+**Lecture reference:** Slide 40 lists BIOS as an application of ROM; modern flash storage and UEFI are supplementary context.
