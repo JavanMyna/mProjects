@@ -209,3 +209,11 @@ A 32 × 32 cell array stores 1024 bits (128 bytes of total capacity). An 8 GiB D
 MAR holds the memory address; the decoder selects a word line; memory cells retain bits; sense/write circuits detect or change bits; a multiplexer selects the output; MBR holds data being transferred. This is a simplified architectural model, not a claim that every modern CPU exposes these specific registers.
 
 **Lecture references:** Slide 26 (memory cells), 28–39 (SRAM and DRAM), 46–50 (chip organisation), 55 (refresh). Programming examples and physical analogies are supplementary.
+
+### Scale of DRAM in smartphones
+
+The access transistor controls whether the cell capacitor is connected to the bit line. The bit-line voltage determines whether charge is added or removed during a write. The capacitor's charge state represents a bit in the simplified model.
+
+Assuming decimal GB and one transistor plus one capacitor per DRAM storage cell, 4/8/12/16 GB corresponds to approximately 32/64/96/128 billion cells respectively. These estimates exclude supporting circuitry and spare cells. If capacity is measured in GiB instead, the counts are slightly higher.
+
+DRAM refresh circuitry periodically restores stored charge while memory is powered and retaining data. See slides 34–36 and 55. Smartphone cell-count estimates are supplementary examples.
